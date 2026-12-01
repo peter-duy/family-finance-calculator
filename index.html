@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Family Finance Calculator</title>
+<meta property="og:title" content="Family Finance Calculator" />
+<meta property="og:description" content="Six simple calculators for the family: Roth retirement, Social Security, the Saver's Credit, Kady's college costs, and Kayla's savings. In English and Vietnamese." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://peter-duy.github.io/family-finance-calculator/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Family Finance Calculator" />
+<meta name="twitter:description" content="Six simple calculators for the family: Roth retirement, Social Security, the Saver's Credit, Kady's college costs, and Kayla's savings. In English and Vietnamese." />
+<style>
+:root{--bg:#fdf6ec;--panel:#fffdf8;--panel2:#f7ead7;--line:#e5d5bd;--ink:#3d3129;--muted:#8a7a68;--mint:#3e7d5b;--gold:#b07d2b;--blue:#4a7a9e;--coral:#c96f4a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0,#fbeed3,transparent 45%),#fdf6ec;color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:480px;margin:auto;padding:22px 18px 55px}.top{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}.mark{color:var(--mint);font-weight:800}.hero{text-align:center;padding:55px 0 30px}.eyebrow{color:var(--mint);font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(2.2rem,9vw,2.8rem);line-height:1;letter-spacing:-.06em;margin:14px 0}.hero p{color:var(--muted);max-width:650px;margin:auto}.grid{display:grid;grid-template-columns:1fr;gap:13px;max-width:880px;margin:auto}.choice,.panel{background:linear-gradient(145deg,#fffdf8,#fbf1de);border:1px solid var(--line);border-radius:19px}.choice{padding:20px;text-align:left;color:var(--ink);cursor:pointer;min-height:115px;transition:.2s}.choice:hover{transform:translateY(-3px);border-color:var(--mint)}.choice small{display:block;color:var(--muted);margin-top:5px}.choice b{display:block;font-size:1.08rem;margin:6px 0}.choice em{font-style:normal;color:var(--gold);font-size:.68rem;letter-spacing:.15em}.screen{display:none}.screen.active{display:block;animation:up .25s}@keyframes up{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}button{font:inherit}.back{border:1px solid var(--line);border-radius:10px;background:#f3e7cf;color:#3e7d5b;padding:9px 13px;margin:0 0 17px;cursor:pointer}.head{margin:6px 0 20px}.head h2{font-size:clamp(1.8rem,5vw,2.7rem);letter-spacing:-.05em;margin:4px 0}.head p,.intro,.note{color:var(--muted)}.head p{margin:0}.layout{display:grid;grid-template-columns:1fr;gap:15px;align-items:start}.panel{padding:20px;margin-bottom:15px;box-shadow:0 18px 45px #0002}.panel h3{font-size:1rem;margin:0 0 6px}.intro{font-size:.84rem;margin:0 0 14px}.control{margin:16px 0}.control label{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;font-weight:650;margin-bottom:7px}.val{color:var(--mint);font-weight:800;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#3e7d5b}input[type=number],select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#ffffff;color:var(--ink)}.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.72rem}.seg{display:flex;gap:8px}.seg button,.payer button{flex:1;border:1px solid var(--line);background:#f7ead7;color:var(--muted);border-radius:10px;padding:10px;cursor:pointer}.seg .on,.payer .on{background:#3e7d5b;color:#fff;border-color:var(--mint);font-weight:800}.twocol{display:grid;grid-template-columns:1fr;gap:12px}.field label{display:block;font-size:.82rem;margin-bottom:6px}.tip{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#3e7d5b;color:white;font-size:.7rem;cursor:help;position:relative}.tip span{display:none;position:absolute;z-index:5;bottom:25px;left:50%;transform:translateX(-50%);width:min(290px,80vw);background:#3d3129;color:#fffdf8;border:1px solid var(--line);padding:12px;border-radius:10px;font-size:.78rem;line-height:1.5;font-weight:400}.tip:hover span,.tip:focus span{display:block}.balance{background:linear-gradient(135deg,#dcefe2,#cde8d8);border:1px solid #a9cbb4;border-radius:15px;padding:19px}.balance small{color:#4a6b57;text-transform:uppercase;letter-spacing:.1em}.balance strong{display:block;font-size:clamp(2rem,5vw,3rem);line-height:1.2;letter-spacing:-.05em;margin:7px 0}.balance p{margin:0;color:#4a6b57;font-size:.8rem}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.stat{background:#fdf8ee;border:1px solid var(--line);border-radius:13px;padding:13px}.stat b{display:block;color:var(--mint);font-size:1.2rem;font-variant-numeric:tabular-nums}.stat span{display:block;color:var(--muted);font-size:.72rem;line-height:1.35;margin-top:3px}.stat.gold b{color:var(--gold)}.stat.blue b{color:var(--blue)}.explain{margin-top:12px;padding:13px;border-left:3px solid var(--gold);background:#fdf1d7;border-radius:0 10px 10px 0;font-size:.82rem;color:#5a4a33}.note{font-size:.76rem;line-height:1.55}.credit{border:1px solid var(--line);border-radius:13px;background:#fdf8ee;padding:14px;margin-top:12px}.credit strong{display:block;font-size:1.7rem;color:var(--gold)}details{border-top:1px solid var(--line);padding:12px 0;color:var(--muted);font-size:.8rem}summary{color:var(--mint);cursor:pointer;font-weight:700}table{border-collapse:collapse;width:100%;font-size:.75rem;margin-top:8px}td,th{text-align:left;padding:7px;border-bottom:1px solid var(--line)}th{color:var(--mint)}.milestones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.mile{background:#fdf8ee;border:1px solid var(--line);padding:11px;border-radius:11px}.mile b{display:block;color:var(--mint);font-size:1.1rem}.mile span{font-size:.72rem;color:var(--muted)}.cost{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.83rem}.cost small{display:block;color:var(--muted)}.payer{display:flex;gap:7px;margin-top:7px}.payer button{font-size:.72rem;padding:6px 9px;border-radius:20px}.kgrid{display:grid;grid-template-columns:1fr;gap:15px}.chart{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fffdf8}canvas{width:100%;height:240px;display:block}.legend{font-size:.72rem;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}.bottom{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}.bottom div{padding:12px;background:#fdf8ee;border:1px solid var(--line);border-radius:11px}.bottom b{display:block;color:var(--mint)}.bottom span{font-size:.7rem;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:35px;padding-top:17px;color:#8a7a68;font-size:.74rem;line-height:1.65}footer b{color:#3d3129}
+@media(max-width:760px){.layout,.kgrid{grid-template-columns:1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding:35px 0 25px}.wrap{padding:16px 12px 40px}.panel{padding:16px}.twocol{grid-template-columns:1fr}.bottom{grid-template-columns:1fr 1fr}}
+
+/* --- Phone-friendly + older-person-friendly (added by peet, Dec 2026) --- */
+body{font-size:18px;line-height:1.65}
+.top{flex-wrap:wrap;gap:8px;align-items:center}
+.lang{display:flex;gap:6px}
+.lang button{border:1px solid var(--line);background:#f7ead7;color:var(--muted);border-radius:20px;padding:9px 15px;cursor:pointer;font-size:.9rem;min-height:44px}
+.lang button.on{background:#3e7d5b;color:#fff;font-weight:800}
+.choice{min-height:130px;padding:24px 20px}
+.choice b{font-size:1.2rem}
+.choice small{font-size:.95rem}
+.back{padding:13px 16px;font-size:1rem;min-height:48px}
+.seg button,.payer button{padding:14px;min-height:52px;font-size:1rem}
+.payer button{font-size:.85rem;padding:10px 14px;min-height:44px}
+input[type=range]{height:34px}
+input[type=number],select{padding:14px;font-size:1.05rem}
+.panel h3{font-size:1.15rem}
+.stat b{font-size:1.45rem}
+.stat span{font-size:.85rem}
+.balance strong{font-size:clamp(2.2rem,6vw,3.2rem)}
+.tip{width:24px;height:24px;font-size:.85rem}
+.tip span{font-size:.9rem;width:min(320px,85vw)}
+.note,.intro{font-size:.9rem}
+@media(max-width:760px){body{font-size:19px}.hero h1{font-size:2.6rem}.wrap{padding:16px 14px 40px}}
+/* --- Highlighted monthly-income cards (soft blinking pulse) --- */
+@keyframes softBlink{0%,100%{box-shadow:0 0 0 2px var(--gold),0 0 10px rgba(176,125,43,.35);background:#fdf1d7}50%{box-shadow:0 0 0 3px var(--gold),0 0 22px rgba(176,125,43,.65);background:#fbeec8}}
+.stat.highlight{animation:softBlink 1.6s ease-in-out infinite;border-color:var(--gold)}
+.stat.highlight b{font-size:1.7rem}
+</style></head><body><main class="wrap">
+<div class="top"><span class="mark">✳ Family Finance Calculator</span><span class="lang"><button id="lang-en" class="on" onclick="setLang('en')">English</button><button id="lang-vi" onclick="setLang('vi')">Tiếng Việt</button></span><span>Plan today · breathe easier tomorrow</span></div>
+<section id="home" class="screen active"><div class="hero"><div class="eyebrow">A clearer picture, one decision at a time</div><h1 id="apptitle">Family Finance<br>Calculator</h1><p>Six practical calculators for retirement, college, and the choices that connect them. Change an assumption and watch the plan update.</p></div>
+<div class="grid">
+<button class="choice" onclick="openRoth('mom')"><em>01 · RETIREMENT</em><b>Mom Roth Retirement Calculator</b><small>Roth savings, Social Security and Saver’s Credit.</small></button>
+<button class="choice" onclick="openRoth('chu')"><em>02 · RETIREMENT</em><b>Chu Ut Roth Retirement Calculator</b><small>Retirement age, monthly income and tax-credit estimate.</small></button>
+<button class="choice" onclick="openRoth('thim')"><em>03 · RETIREMENT</em><b>Thim Ut Retirement Calculator</b><small>See the impact of a longer compounding runway.</small></button>
+<button class="choice" onclick="openRoth('both')"><em>04 · HOUSEHOLD PLAN</em><b>Both Thim &amp; Chu Retirement Calculator</b><small>Two Roth accounts, one household view.</small></button>
+<button class="choice" onclick="show('kady')"><em>05 · EDUCATION + WORK</em><b>Kady College Cost Comparison</b><small>USF freshman costs versus a pharmacy-tech paycheck.</small></button>
+<button class="choice" onclick="openRoth('kayla')"><em>06 · RETIREMENT</em><b>Kayla Roth Calculator</b><small>$650/month savings target from age 27.</small></button>
+</div></section>
+
+<section id="roth" class="screen"><button class="back" onclick="show('home')">← All calculators</button><div class="head"><div class="eyebrow">Retirement projection</div><h2 id="rtitle"></h2><p id="rsub"></p></div>
+<div class="layout"><div>
+<div class="panel"><h3>Choose a retirement age</h3><p class="intro">Compare both ages using the same savings assumptions.</p><div class="seg"><button id="a62" class="on" onclick="setAge(62)">Retire at 62</button><button id="a67" onclick="setAge(67)">Retire at 67</button></div><p class="note" id="yearsnote"></p>
+<div class="control"><label>Annual Roth contribution <span class="val" id="cv"></span></label><input id="contrib" type="range" min="0" max="8600" step="100" value="8600" oninput="calcRoth()"><div class="ends"><span>$0</span><span id="maxlabel"></span></div></div><div class="explain" id="limitnote"></div></div>
+<div class="panel" id="saver"><h3>Saver’s Credit <span class="tip" tabindex="0">?<span>Think of this as a tax discount for eligible people who save for retirement. It may reduce the federal income tax you owe by 10%, 20%, or 50% of the first amount you contribute. It is not a bonus check: it can reduce your tax bill to zero, but cannot create a refund beyond the tax you owe. You generally must be 18+, not a full-time student, and not claimed as someone else’s dependent. Confirm IRS eligibility before filing.</span></span></h3><p class="intro">Enter estimated adjusted gross income (AGI) and filing status.</p><div class="twocol"><div class="field"><label>Filing status</label><select id="filing" onchange="calcRoth()"><option value="single">Single</option><option value="hoh">Head of household</option><option value="joint">Married filing jointly</option></select></div><div class="field"><label>Estimated AGI per year</label><input id="agi" type="number" min="0" value="30000" oninput="calcRoth()"></div></div><div class="credit" id="credit"></div><details><summary>See 2026 Saver’s Credit income tiers</summary><table><tr><th>Status</th><th>50%</th><th>20%</th><th>10%</th></tr><tr><td>Single</td><td>≤$24,250</td><td>$24,251–26,250</td><td>$26,251–40,250</td></tr><tr><td>Head of household</td><td>≤$36,375</td><td>$36,376–39,375</td><td>$39,376–60,375</td></tr><tr><td>Married filing jointly</td><td>≤$48,500</td><td>$48,501–52,500</td><td>$52,501–80,500</td></tr></table><p class="note">Credit applies to the first $2,000 contributed ($4,000 for a couple); maximum $1,000 single / $2,000 couple. Nonrefundable.</p></details></div>
+</div><div><div class="panel"><div class="balance"><small>Projected Roth balance at retirement</small><strong id="total">$0</strong><p id="balancecaption">Illustrative future value</p></div><div class="stats"><div class="stat highlight"><b id="rothmo">$0</b><span>Monthly Roth income at 4% annual withdrawal</span></div><div class="stat blue highlight"><b id="ssmo">$0</b><span>Monthly Social Security estimate</span></div><div class="stat gold highlight"><b id="combined">$0</b><span>Total estimated monthly retirement income</span></div><div class="stat"><b id="deposits">$0</b><span>Total contributions deposited</span></div></div><div class="explain" id="story"></div><div id="couple" hidden></div><div id="kaylamilestones" hidden></div></div></div></div></section>
+
+<section id="kady" class="screen"><button class="back" onclick="show('home')">← All calculators</button><div class="head"><div class="eyebrow">Education + work comparison</div><h2>Kady College Cost Comparison</h2><p>USF Tampa freshman year · on-campus estimate versus first-year pharmacy technician income.</p></div>
+<div class="kgrid"><div>
+<div class="panel"><h3>Housing and meal plan <span class="tip" tabindex="0">?<span>Beta/Castor traditional double: $830/month, $3,320/semester and $6,640/year. Any 14 meal plan: $2,650/semester, or $5,300 for two semesters. One-time housing application: $50. Freshman admissions deposit: $200, credited toward tuition. The $200 is not an additional fee on top of tuition. Tuition, books, parking and other expenses are not included.</span></span></h3><p class="intro">Lowest-cost setup provided: Beta or Castor traditional double + Any 14.</p>
+<div class="cost"><div><b>Beta / Castor traditional double</b><small>$830/month · $3,320/semester</small></div><b>$6,640/year</b></div><div class="cost"><div><b>Any 14 meal plan</b><small>14 meals/week + $325 Dining Dollars</small></div><b>$2,650/semester</b></div><div class="cost"><div><b>Housing application fee</b><small>One time</small></div><b>$50</b></div><div class="cost"><div><b>Admissions deposit</b><small>Credited toward tuition</small></div><b>$200</b></div>
+<div class="explain">Annual housing: $6,640. Two semesters of meals: $5,300. Initial cash outlay for the two fees: $250; the $200 admissions deposit is credited toward tuition. The model includes the $250 cash outlay in the first-year total, but does not add it again to tuition.</div></div>
+<div class="panel"><h3>Monthly costs and who pays</h3><p class="intro">Adjust the budget and assign each cost to Kady or her parents.</p>
+<div class="control"><label>Car insurance <span class="val" id="iv"></span></label><input id="ins" type="range" min="200" max="600" step="25" value="375" oninput="calcKady()"><div class="ends"><span>$200</span><span>$600</span></div><div class="payer" id="p-ins"><button class="on" onclick="payer('ins','kady')">Kady pays</button><button onclick="payer('ins','parents')">Parents pay</button></div></div>
+<div class="control"><label>Car payment <span class="val" id="carv"></span></label><input id="car" type="range" min="200" max="700" step="25" value="600" oninput="calcKady()"><div class="ends"><span>$200</span><span>$700</span></div><div class="payer" id="p-car"><button class="on" onclick="payer('car','kady')">Kady pays</button><button onclick="payer('car','parents')">Parents pay</button></div></div>
+<div class="control"><label>Going out budget <span class="val" id="funv"></span></label><input id="fun" type="range" min="200" max="400" step="10" value="300" oninput="calcKady()"><div class="ends"><span>$200</span><span>$400</span></div><div class="payer" id="p-fun"><button class="on" onclick="payer('fun','kady')">Kady pays</button><button onclick="payer('fun','parents')">Parents pay</button></div></div></div>
+<div class="panel"><h3>Pharmacy technician income</h3><p class="intro">Illustrative first-year, 18-year-old Tampa employee. Change these if an actual offer differs.</p><div class="control"><label>Hours per week <span class="val" id="hv">30 hrs</span></label><input id="hrs" type="range" min="20" max="40" value="30" oninput="calcKady()"><div class="ends"><span>20 hours</span><span>40 hours</span></div></div><div class="control"><label>Hourly pay <span class="val" id="wv">$19.00/hr</span></label><input id="wage" type="range" min="16" max="22" step=".5" value="19" oninput="calcKady()"><div class="ends"><span>$16</span><span>$22</span></div></div><div class="explain">Take-home pay estimate subtracts 20% for federal income tax and FICA. Florida has no state individual income tax. Actual payroll withholding varies.</div></div>
+</div><div>
+<div class="panel"><h3>Year at a glance</h3><p class="intro">Monthly income compared with full costs and Kady’s own share.</p><div class="chart"><canvas id="chart" width="700" height="270"></canvas><div class="legend"><span><i style="background:#b5dfc5"></i>Take-home pay</span><span><i style="background:#e5a18f"></i>All costs</span><span><i style="background:#a8cfe2"></i>Kady’s share</span></div></div><p class="note">Housing + meals total $11,940 for the academic year. Annual costs are averaged across 12 months; the $250 one-time fees are assigned to month one in the chart.</p></div>
+<div class="panel"><h3>The bottom line · 12 months</h3><div class="stats"><div class="stat"><b id="income">$0</b><span>Total estimated take-home income</span></div><div class="stat"><b id="cost">$0</b><span>Total college + living costs</span></div><div class="stat gold"><b id="left">$0</b><span>Left over if Kady pays all costs</span></div><div class="stat blue"><b id="withparents">$0</b><span>Left over after parents pay their share</span></div></div><div class="bottom"><div><b id="parents">$0</b><span>Parents’ annual share</span></div><div><b id="kevin">$0</b><span>If Kevin helps parents</span></div><div><b id="kadyshare">$0</b><span>Kady’s annual share</span></div></div><div class="explain" id="kstory"></div><div class="explain" id="gapnote" style="border-left-color:var(--coral);margin-top:12px"></div></div>
+</div></div></section>
+
+<footer id="foot"><b>Assumptions and limitations.</b> Roth projections assume a 7% average annual return compounded monthly, with equal month-end contributions. This is an estimate, not a guarantee; market changes, fees, inflation and taxes are not modeled. Retirement income from a Roth uses a 4% annual withdrawal rule (balance × 4% ÷ 12). Social Security amounts are user-provided estimates, not verified benefit statements. 2026 Roth limits used: $8,600/year for age 50+ and $7,500/year under age 50; limits are held constant in future years for this illustration. Earned-income requirements, income eligibility and future limit changes are not modeled. Mom’s supplied planning age is 54; her birth date means she turns 54 on December 23, 2026. Saver’s Credit uses the supplied 2026 tiers and is a potential credit before actual tax liability and IRS eligibility rules. Kady’s pay and 20% withholding are illustrative, not a job offer or tax estimate; tuition, books, parking and other costs are excluded. Kayla’s $650/month target exceeds the stated under-50 Roth limit; Roth projections use $625/month ($7,500/year), excluding the extra $25/month. <b>This is a planning tool, not tax or financial advice.</b> Verify current details with the IRS, Social Security Administration, USF and qualified professionals.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),money=n=>(n<0?"-$":"$")+Math.round(Math.abs(n)).toLocaleString("en-US");
+let LANG="en";
+const L=(en,vi)=>LANG==="vi"?vi:en;
+function show(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0);if(id==="kady")calcKady()}
+const cfg={
+ mom:{title:"Mom Roth Retirement Calculator",sub:"Born Dec 23, 1972 · supplied planning age 54 · Social Security $1,100 at 62 or $1,400 at 67.",age:54,ss62:1100,ss67:1400,max:8600},
+ chu:{title:"Chu Ut Roth Retirement Calculator",sub:"Born Dec 5, 1973 · planning age 52 · Social Security $1,300 at 62 or $1,600 at 67.",age:52,ss62:1300,ss67:1600,max:8600},
+ thim:{title:"Thim Ut Retirement Calculator",sub:"Age 40 · Social Security $1,400 at 62 or $1,700 at 67.",age:40,ss62:1400,ss67:1700,max:7500},
+ both:{title:"Both Thim & Chu Retirement Calculator",sub:"Two Roth accounts, one household plan · combined Social Security $2,700 at 62 or $3,300 at 67."},
+ kayla:{title:"Kayla Roth Calculator",sub:"Age 27 · $650/month savings target · Roth projection respects the stated annual limit.",age:27,max:7500}
+};
+let current="mom",retire=62;
+function openRoth(k){current=k;retire=62;let c=cfg[k];$("rtitle").textContent=L(c.title,ROTH_VI[k].title);$("rsub").textContent=L(c.sub,ROTH_VI[k].sub);$("a62").classList.add("on");$("a67").classList.remove("on");$("saver").hidden=k==="kayla";$("couple").hidden=true;$("kaylamilestones").hidden=true;
+let s=$("contrib");if(k==="both"){s.max=16100;s.value=16100;$("maxlabel").textContent=L("$16,100 household limit","Giới hạn hộ gia đình $16,100")}else{s.max=c.max;s.value=c.max;$("maxlabel").textContent=money(c.max)+L(" annual limit"," giới hạn mỗi năm")}
+$("limitnote").textContent=k==="both"?L("At the full stated limits: Thim $7,500/year (under 50) + Chu $8,600/year (age 50+) = $16,100/year combined, split across two separate Roth IRAs.","Ở mức tối đa đã nêu: Thím $7,500/năm (dưới 50 tuổi) + Chú $8,600/năm (từ 50 tuổi) = $16,100/năm cộng lại, chia ra hai tài khoản Roth riêng."):k==="kayla"?L("$650/month is $7,800/year, $300 above the stated 2026 under-50 Roth limit. This projection uses $7,500/year ($625/month) in the Roth; the extra $25/month is excluded.","$650/tháng là $7,800/năm, cao hơn $300 so với giới hạn Roth 2026 cho người dưới 50 tuổi. Dự tính này dùng $7,500/năm ($625/tháng) trong Roth; $25/tháng dư ra không được tính."):L("2026 annual Roth limit used: "+money(c.max)+". This amount is held constant in each future year.","Giới hạn Roth năm 2026 được dùng: "+money(c.max)+". Số này được giữ nguyên cho các năm sau.");show("roth");calcRoth()}
+const ROTH_VI={
+ mom:{title:"Máy Tính Hưu Trí Roth Cho Mẹ",sub:"Sinh ngày 23 tháng 12, 1972 · tuổi 54 · An Sinh Xã Hội $1,100 lúc 62 tuổi hoặc $1,400 lúc 67 tuổi."},
+ chu:{title:"Máy Tính Hưu Trí Roth Cho Chú Út",sub:"Sinh ngày 5 tháng 12, 1973 · tuổi 52 · An Sinh Xã Hội $1,300 lúc 62 tuổi hoặc $1,600 lúc 67 tuổi."},
+ thim:{title:"Máy Tính Hưu Trí Roth Cho Thím Út",sub:"Tuổi 40 · An Sinh Xã Hội $1,400 lúc 62 tuổi hoặc $1,700 lúc 67 tuổi."},
+ both:{title:"Máy Tính Hưu Trí Cho Cả Thím & Chú Út",sub:"Hai tài khoản Roth, một kế hoạch gia đình · An Sinh Xã Hội cộng lại $2,700 lúc 62 tuổi hoặc $3,300 lúc 67 tuổi."},
+ kayla:{title:"Máy Tính Roth Cho Kayla",sub:"Tuổi 27 · mục tiêu tiết kiệm $650/tháng · dự tính Roth tôn trọng giới hạn mỗi năm đã nêu."}
+};
+function setAge(a){retire=a;$("a62").classList.toggle("on",a===62);$("a67").classList.toggle("on",a===67);calcRoth()}
+function fv(pmt,years){let n=Math.max(0,Math.round(years*12)),r=.07/12;return n?pmt*(Math.pow(1+r,n)-1)/r:0}
+const tiers={single:[[24250,.5],[26250,.2],[40250,.1]],hoh:[[36375,.5],[39375,.2],[60375,.1]],joint:[[48500,.5],[52500,.2],[80500,.1]]};
+function credit(status,agi,contrib){let rate=0;for(let [limit,r] of tiers[status])if(agi<=limit){rate=r;break}let cap=status==="joint"?4000:2000,max=status==="joint"?2000:1000,eligible=Math.min(contrib,cap);return {rate,amount:Math.min(eligible*rate,max),eligible}}
+function calcRoth(){
+ if(!$("contrib"))return;let k=current,c=cfg[k],annual=+$("contrib").value,total=0,deposits=0,roth=0,ss=0,story="";
+ $("cv").textContent=money(annual)+L(" / year"," / năm");
+ if(k==="both"){
+  let ty=Math.max(0,retire-40),cy=Math.max(0,retire-52),ta=annual*7500/16100,ca=annual*8600/16100;
+  let tb=fv(ta/12,ty),cb=fv(ca/12,cy);total=tb+cb;deposits=ta*ty+ca*cy;roth=total*.04/12;ss=retire===62?2700:3300;
+  $("yearsnote").textContent=L("Both retire at "+retire+". Thim saves for "+ty+" years from age 40; Chu saves for "+cy+" years from age 52. Their accounts are compounded separately.","Cả hai cùng nghỉ hưu lúc "+retire+" tuổi. Thím tiết kiệm trong "+ty+" năm từ tuổi 40; Chú tiết kiệm trong "+cy+" năm từ tuổi 52. Hai tài khoản được tính lãi riêng.");
+  // Stage breakdown: Chu is 12 years older, so he retires 12 years earlier.
+  let thimAtChu=fv(ta/12,cy),chuSS=retire===62?1300:1600;
+  let stage1Bal=cb+thimAtChu,stage1Mo=stage1Bal*.04/12,stage1Tot=stage1Mo+chuSS;
+  let chuGrown=cb*Math.pow(1.07,ty-cy),stage2Bal=tb+chuGrown,stage2Mo=stage2Bal*.04/12,stage2Tot=stage2Mo+ss;
+  $("couple").hidden=false;
+  $("couple").innerHTML="<div class=\"stats\"><div class=\"stat\"><b>"+money(tb)+"</b><span>"+L("Thim Roth · "+ty+" years","Roth của Thím · "+ty+" năm")+"</span></div><div class=\"stat\"><b>"+money(cb)+"</b><span>"+L("Chu Roth · "+cy+" years","Roth của Chú · "+cy+" năm")+"</span></div></div><p class=\"note\">"+L("Annual household contribution is split in proportion to their stated limits.","Tiền đóng mỗi năm của gia đình được chia theo tỷ lệ giới hạn đã nêu của mỗi người.")+"</p>"
+  +"<div class=\"explain\" style=\"margin-top:12px\"><b>"+L("Important: they are 12 years apart in age, so they do not retire at the same time.","Quan trọng: hai người cách nhau 12 tuổi, nên họ không nghỉ hưu cùng lúc.")+"</b><br><br>"
+  +"<b>"+L("Stage 1 — when Chu retires at "+retire+" (in "+(2026+cy)+")","Giai đoạn 1 — khi Chú nghỉ hưu lúc "+retire+" tuổi (năm "+(2026+cy)+")")+":</b> "+L("Chu’s Roth is "+money(cb)+" and Thim’s Roth so far (age "+(40+cy)+") is "+money(thimAtChu)+" — "+money(stage1Bal)+" together. That pays about "+money(stage1Mo)+" a month from the Roths, plus "+money(chuSS)+" a month from Chu’s Social Security only — ","Roth của Chú là "+money(cb)+" và Roth của Thím đến lúc đó (tuổi "+(40+cy)+") là "+money(thimAtChu)+" — cộng lại "+money(stage1Bal)+". Số đó trả khoảng "+money(stage1Mo)+" mỗi tháng từ Roth, cộng "+money(chuSS)+" mỗi tháng chỉ từ An Sinh Xã Hội của Chú — ")+"<b>"+money(stage1Tot)+L(" a month in total"," mỗi tháng tổng cộng")+"</b>. "+L("Thim is still working and still saving.","Thím vẫn đang làm việc và vẫn đang tiết kiệm.")+"<br><br>"
+  +"<b>"+L("Stage 2 — when Thim retires at "+retire+" (in "+(2026+ty)+")","Giai đoạn 2 — khi Thím nghỉ hưu lúc "+retire+" tuổi (năm "+(2026+ty)+")")+":</b> "+L("Thim’s Roth is "+money(tb)+" and Chu’s Roth, left invested for "+(ty-cy)+" more years without new deposits, has grown to about "+money(chuGrown)+" — "+money(stage2Bal)+" together. That pays about "+money(stage2Mo)+" a month from the Roths, plus "+money(ss)+" a month from both Social Security checks — ","Roth của Thím là "+money(tb)+" và Roth của Chú, để đầu tư thêm "+(ty-cy)+" năm nữa mà không đóng thêm, đã tăng lên khoảng "+money(chuGrown)+" — cộng lại "+money(stage2Bal)+". Số đó trả khoảng "+money(stage2Mo)+" mỗi tháng từ Roth, cộng "+money(ss)+" mỗi tháng từ cả hai khoản An Sinh Xã Hội — ")+"<b>"+money(stage2Tot)+L(" a month in total"," mỗi tháng tổng cộng")+"</b>.</div>";
+  story=L("At the full limits, Thim contributes $7,500/year and Chu $8,600/year. The two balances combine to "+money(total)+". The Roth withdrawal estimate is "+money(roth)+"/month, plus "+money(ss)+"/month combined Social Security.","Ở mức tối đa, Thím đóng $7,500/năm và Chú đóng $8,600/năm. Hai số dư cộng lại là "+money(total)+". Ước tính rút từ Roth là "+money(roth)+"/tháng, cộng "+money(ss)+"/tháng An Sinh Xã Hội cộng lại.");
+ }else{
+  let years=Math.max(0,retire-c.age);total=fv(annual/12,years);deposits=annual*years;roth=total*.04/12;ss=k==="kayla"?0:(retire===62?c.ss62:c.ss67);
+  $("yearsnote").textContent=k==="kayla"?L("Saving from age 27 to "+retire+": "+years+" years. Roth contribution modeled at $625/month.","Tiết kiệm từ tuổi 27 đến "+retire+": "+years+" năm. Roth được tính ở mức $625/tháng."):L("Saving from 2026 until age "+retire+": "+years+" years of monthly contributions.","Tiết kiệm từ năm 2026 đến tuổi "+retire+": "+years+" năm đóng góp hàng tháng.");
+  story=k==="kayla"?L("Using the annual Roth maximum, Kayla’s projected Roth at "+retire+" is "+money(total)+". A 4% annual withdrawal is about "+money(roth)+"/month.","Dùng mức tối đa Roth mỗi năm, Roth dự tính của Kayla lúc "+retire+" tuổi là "+money(total)+". Rút 4% mỗi năm là khoảng "+money(roth)+"/tháng."):L("Contributing "+money(annual)+" each year until "+retire+" gives an estimated Roth of "+money(total)+". That includes "+money(deposits)+" in deposits and modeled investment growth. Estimated monthly income is "+money(roth)+" from the Roth plus "+money(ss)+" Social Security.","Đóng "+money(annual)+" mỗi năm đến "+retire+" tuổi sẽ có Roth ước tính là "+money(total)+". Trong đó có "+money(deposits)+" tiền đã đóng và phần tăng trưởng đầu tư theo mô hình. Thu nhập hàng tháng ước tính là "+money(roth)+" từ Roth cộng "+money(ss)+" An Sinh Xã Hội.");
+ }
+ $("total").textContent=money(total);$("balancecaption").textContent=L("At age "+retire+" · 7% modeled annual return","Lúc "+retire+" tuổi · lãi suất mô hình 7% mỗi năm");$("rothmo").textContent=money(roth);$("ssmo").textContent=money(ss);$("combined").textContent=money(roth+ss);$("deposits").textContent=money(deposits);$("story").textContent=story;
+ if(k!=="kayla"){let status=$("filing").value,agi=Math.max(0,+$("agi").value||0),sc=credit(status,agi,annual),name={single:L("Single","Độc thân"),hoh:L("Head of household","Chủ hộ gia đình"),joint:L("Married filing jointly","Vợ chồng khai chung")}[status];$("credit").innerHTML="<div class=\"eyebrow\">"+L("Potential 2026 Saver’s Credit","Tín Dụng Tiết Kiệm tiềm năng năm 2026")+"</div><strong>"+money(sc.amount)+"</strong><p class=\"note\">"+(sc.rate?L(Math.round(sc.rate*100)+"% rate on up to "+money(sc.eligible)+" eligible contribution for "+name+" at "+money(agi)+" AGI.",Math.round(sc.rate*100)+"% trên tối đa "+money(sc.eligible)+" tiền đóng đủ điều kiện cho "+name+" với AGI "+money(agi)+"."):L("No credit at this AGI under the supplied "+name+" tiers.","Không có tín dụng ở mức AGI này theo các mức "+name+" đã cho."))+" "+L("Actual credit cannot exceed eligible tax liability and is subject to IRS rules.","Tín dụng thực tế không vượt quá số thuế phải nộp và tuân theo quy định của IRS.")+"</p>"}
+ if(k==="kayla"){let ages=[30,45,55,62,67];$("kaylamilestones").hidden=false;$("kaylamilestones").innerHTML="<h3 style='margin-top:17px'>"+L("Projected Roth balance by age","Số dư Roth dự tính theo tuổi")+"</h3><div class='milestones'>"+ages.map(a=>"<div class=\"mile\"><b>"+money(fv(625,a-27))+"</b><span>"+L("Age "+a+" · "+money(7500*(a-27))+" deposited","Tuổi "+a+" · đã đóng "+money(7500*(a-27)))+"</span></div>").join("")+"</div><p class='note'>"+L("Monthly income using the 4% rule: "+money(fv(625,35)*.04/12)+" at 62 and "+money(fv(625,40)*.04/12)+" at 67. Values use $625/month, not the full $650 target, to stay within the stated Roth limit.","Thu nhập hàng tháng theo quy tắc 4%: "+money(fv(625,35)*.04/12)+" lúc 62 tuổi và "+money(fv(625,40)*.04/12)+" lúc 67 tuổi. Các giá trị dùng $625/tháng, không phải đủ $650 mục tiêu, để trong giới hạn Roth đã nêu.")+"</p>"}
+}
+let payers={ins:"kady",car:"kady",fun:"kady"};
+function payer(k,who){payers[k]=who;$("p-"+k).querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===(who==="kady"?0:1)));calcKady()}
+function calcKady(){
+ if(!$("ins"))return;let ins=+$("ins").value,car=+$("car").value,fun=+$("fun").value,hrs=+$("hrs").value,wage=+$("wage").value;
+ $("iv").textContent=money(ins)+L("/mo","/tháng");$("carv").textContent=money(car)+L("/mo","/tháng");$("funv").textContent=money(fun)+L("/mo","/tháng");$("hv").textContent=hrs+L(" hrs"," giờ");$("wv").textContent="$"+wage.toFixed(2)+L("/hr","/giờ");
+ let fees=250,housing=6640,meals=5300,annualOther=(ins+car+fun)*12,total=housing+meals+fees+annualOther,income=wage*hrs*52*.8,parentMonthly=(payers.ins==="parents"?ins:0)+(payers.car==="parents"?car:0)+(payers.fun==="parents"?fun:0),parent=parentMonthly*12,kshare=total-parent,net=income-total,netParent=income-kshare;
+ $("income").textContent=money(income);$("cost").textContent=money(total);$("left").textContent=money(net);$("withparents").textContent=money(netParent);$("parents").textContent=money(parent);$("kevin").textContent=money(parent);$("kadyshare").textContent=money(kshare);
+ $("kstory").textContent=L("At "+hrs+" hours/week and $"+wage.toFixed(2)+"/hour, estimated take-home is "+money(income)+" a year after an illustrative 20% withholding. Total costs are "+money(total)+". If Kady pays everything, she is "+(net>=0?"ahead by "+money(net):"short by "+money(-net))+". If parents pay the selected share ("+money(parent)+"), Kady is "+(netParent>=0?"ahead by "+money(netParent):"short by "+money(-netParent))+". If Kevin helps parents with that share, the modeled amount is "+money(parent)+".","Làm "+hrs+" giờ/tuần với $"+wage.toFixed(2)+"/giờ, tiền mang về ước tính là "+money(income)+" một năm sau khi trừ khoảng 20% thuế. Tổng chi phí là "+money(total)+". Nếu Kady trả mọi thứ, cô ấy "+(net>=0?"dư "+money(net):"thiếu "+money(-net))+". Nếu ba mẹ trả phần đã chọn ("+money(parent)+"), Kady "+(netParent>=0?"dư "+money(netParent):"thiếu "+money(-netParent))+". Nếu Kevin giúp ba mẹ trả phần đó, số tiền là "+money(parent)+".");
+ // Plain-language split: what a negative number really means.
+ let gap=Math.max(0,total-income),gapAfter=Math.max(0,-netParent),parentsAll=parent+gapAfter;
+ $("gapnote").innerHTML="<b>"+L("What does a negative number mean? Read this first.","Số âm nghĩa là gì? Đọc phần này trước.")+"</b><br><br>"
+ +L("Kady’s pay for the year: ","Tiền lương của Kady trong năm: ")+"<b>"+money(income)+"</b>. "+L("All costs for the year: ","Tất cả chi phí trong năm: ")+"<b>"+money(total)+"</b>. "+L("Costs minus pay = ","Chi phí trừ lương = ")+"<b>"+(gap>0?money(gap)+" "+L("short","thiếu"):L("no gap — her pay covers everything","không thiếu — lương đủ trả mọi thứ"))+"</b>. "+L("That shortfall is real money that has to come from someone — it does not disappear.","Số thiếu đó là tiền thật và phải có người trả — nó không tự biến mất.")+"<br><br>"
+ +L("Parents pay the costs you picked for them: ","Ba mẹ trả các khoản bạn đã chọn cho họ: ")+"<b>"+money(parent)+" "+L("a year","một năm")+"</b>. "+(gapAfter>0?L("After that, Kady is still short ","Sau đó, Kady vẫn còn thiếu ")+"<b>"+money(gapAfter)+"</b>.":L("After that, Kady has ","Sau đó, Kady còn dư ")+"<b>"+money(netParent)+"</b>.")+"<br><br>"
+ +L("So for Kady to break even, her parents would need to pay ","Vậy để Kady vừa đủ tiền, ba mẹ cần trả tổng cộng ")+"<b>"+money(parentsAll)+" "+L("in total this year","trong năm nay")+"</b>"+L(" — their picked costs ("," — các khoản đã chọn (")+money(parent)+") "+L("plus the remaining gap (","cộng phần còn thiếu (")+money(gapAfter)+"). "+L("If Kevin helps his parents with all of that, it is ","Nếu Kevin giúp ba mẹ trả hết số đó, thì Kevin trả ")+"<b>"+money(parentsAll)+"</b>. "+L("Kady herself pays ","Kady tự trả ")+"<b>"+money(kshare)+"</b>.";
+ drawChart(income,total,kshare,fees)
+}
+function drawChart(income,total,kshare,fees){
+ let cv=$("chart"),ctx=cv.getContext("2d"),w=cv.width,h=cv.height;ctx.clearRect(0,0,w,h);let top=22,base=h-30,ph=base-top,max=Math.max(income/12,total/12,kshare/12)*1.15,months=["Aug","Sep","Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun","Jul"],gw=(w-45)/12,bw=gw*.19;
+ ctx.strokeStyle="#d8c9ae";ctx.fillStyle="#8a7a68";ctx.font="13px system-ui";for(let j=0;j<4;j++){let y=top+j*ph/3;ctx.beginPath();ctx.moveTo(35,y);ctx.lineTo(w-5,y);ctx.stroke();ctx.textAlign="right";ctx.fillText("$"+(max*(1-j/3)/1000).toFixed(1)+"k",31,y+4)}
+ months.forEach((m,i)=>{let x=38+i*gw,vals=[income/12,(total-fees)/12+(i===0?fees:0),Math.max(0,kshare-fees)/12+(i===0?fees:0)],colors=["#4a9e6d","#d97b57","#6b9ec4"];vals.forEach((v,j)=>{let bh=v/max*ph;ctx.fillStyle=colors[j];ctx.fillRect(x+j*(bw+2),base-bh,bw,bh)});ctx.fillStyle="#8a7a68";ctx.textAlign="center";ctx.fillText(m,x+gw/2,base+17)})
+}
+/* ---------- Vietnamese translation (EN / Tiếng Việt toggle, top of every page) ---------- */
+const I18N={
+ "✳ Family Finance Calculator":"✳ Máy Tính Tài Chính Gia Đình",
+ "Plan today · breathe easier tomorrow":"Lên kế hoạch hôm nay · nhẹ nhõm ngày mai",
+ "A clearer picture, one decision at a time":"Rõ ràng hơn, từng quyết định một",
+ "Six practical calculators for retirement, college, and the choices that connect them. Change an assumption and watch the plan update.":"Sáu máy tính thực tế cho hưu trí, đại học và những lựa chọn liên quan. Thay đổi một giả định và xem kế hoạch cập nhật.",
+ "Mom Roth Retirement Calculator":"Máy Tính Hưu Trí Roth Cho Mẹ",
+ "Roth savings, Social Security and Saver’s Credit.":"Tiền tiết kiệm Roth, An Sinh Xã Hội và Tín Dụng Tiết Kiệm.",
+ "Chu Ut Roth Retirement Calculator":"Máy Tính Hưu Trí Roth Cho Chú Út",
+ "Retirement age, monthly income and tax-credit estimate.":"Tuổi nghỉ hưu, thu nhập hàng tháng và ước tính tín dụng thuế.",
+ "Thim Ut Roth Retirement Calculator":"Máy Tính Hưu Trí Roth Cho Thím Út",
+ "See the impact of a longer compounding runway.":"Xem tác động của thời gian lãi kép dài hơn.",
+ "Both Thim & Chu Retirement Calculator":"Máy Tính Hưu Trí Cho Cả Thím & Chú Út",
+ "Two Roth accounts, one household view.":"Hai tài khoản Roth, một kế hoạch gia đình.",
+ "Kady College Cost Comparison":"So Sánh Chi Phí Đại Học Cho Kady",
+ "USF freshman costs versus a pharmacy-tech paycheck.":"Chi phí năm nhất USF so với lương kỹ thuật viên dược.",
+ "Kayla Roth Calculator":"Máy Tính Roth Cho Kayla",
+ "$650/month savings target from age 27.":"Mục tiêu tiết kiệm $650/tháng từ tuổi 27.",
+ "← All calculators":"← Tất cả máy tính",
+ "Retirement projection":"Dự tính hưu trí",
+ "Choose a retirement age":"Chọn tuổi nghỉ hưu",
+ "Compare both ages using the same savings assumptions.":"So sánh cả hai tuổi với cùng giả định tiết kiệm.",
+ "Retire at 62":"Nghỉ hưu lúc 62",
+ "Retire at 67":"Nghỉ hưu lúc 67",
+ "Annual Roth contribution":"Tiền đóng Roth mỗi năm",
+ "Saver’s Credit":"Tín Dụng Tiết Kiệm",
+ "Enter estimated adjusted gross income (AGI) and filing status.":"Nhập thu nhập AGI ước tính và tình trạng khai thuế.",
+ "Filing status":"Tình trạng khai thuế",
+ "Single":"Độc thân",
+ "Head of household":"Chủ hộ gia đình",
+ "Married filing jointly":"Vợ chồng khai chung",
+ "Estimated AGI per year":"AGI ước tính mỗi năm",
+ "See 2026 Saver’s Credit income tiers":"Xem các mức thu nhập Tín Dụng Tiết Kiệm 2026",
+ "Status":"Tình trạng",
+ "Credit applies to the first $2,000 contributed ($4,000 for a couple); maximum $1,000 single / $2,000 couple. Nonrefundable.":"Tín dụng áp dụng cho $2,000 đóng đầu tiên ($4,000 cho vợ chồng); tối đa $1,000 độc thân / $2,000 vợ chồng. Không hoàn lại.",
+ "Projected Roth balance at retirement":"Số dư Roth dự tính khi nghỉ hưu",
+ "Illustrative future value":"Giá trị tương lai minh họa",
+ "Monthly Roth income at 4% annual withdrawal":"Thu nhập Roth hàng tháng (rút 4% mỗi năm)",
+ "Monthly Social Security estimate":"An Sinh Xã Hội ước tính mỗi tháng",
+ "Total estimated monthly retirement income":"Tổng thu nhập hưu trí ước tính mỗi tháng",
+ "Total contributions deposited":"Tổng tiền đã đóng vào",
+ "Education + work comparison":"So sánh học vấn và việc làm",
+ "USF Tampa freshman year · on-campus estimate versus first-year pharmacy technician income.":"Năm nhất USF Tampa · ước tính ở ký túc xá so với lương kỹ thuật viên dược năm đầu.",
+ "Housing and meal plan":"Nhà ở và gói ăn",
+ "Lowest-cost setup provided: Beta or Castor traditional double + Any 14.":"Lựa chọn rẻ nhất: phòng đôi truyền thống Beta hoặc Castor + gói Any 14.",
+ "Beta / Castor traditional double":"Phòng đôi truyền thống Beta / Castor",
+ "$830/month · $3,320/semester":"$830/tháng · $3,320/học kỳ",
+ "Any 14 meal plan":"Gói ăn Any 14",
+ "14 meals/week + $325 Dining Dollars":"14 bữa/tuần + $325 Dining Dollars",
+ "Housing application fee":"Phí đăng ký nhà ở",
+ "One time":"Một lần",
+ "Admissions deposit":"Tiền đặt cọc nhập học",
+ "Credited toward tuition":"Được trừ vào học phí",
+ "Monthly costs and who pays":"Chi phí hàng tháng và ai trả",
+ "Adjust the budget and assign each cost to Kady or her parents.":"Điều chỉnh ngân sách và chọn ai trả mỗi khoản.",
+ "Car insurance":"Bảo hiểm xe",
+ "Car payment":"Tiền trả góp xe",
+ "Going out budget":"Tiền đi chơi",
+ "Kady pays":"Kady trả",
+ "Parents pay":"Ba mẹ trả",
+ "Pharmacy technician income":"Thu nhập kỹ thuật viên dược",
+ "Illustrative first-year, 18-year-old Tampa employee. Change these if an actual offer differs.":"Minh họa cho nhân viên 18 tuổi năm đầu ở Tampa. Thay đổi nếu có mức lương thực tế khác.",
+ "Hours per week":"Số giờ mỗi tuần",
+ "Hourly pay":"Lương mỗi giờ",
+ "20 hours":"20 giờ",
+ "40 hours":"40 giờ",
+ "Year at a glance":"Cả năm nhìn nhanh",
+ "Monthly income compared with full costs and Kady’s own share.":"Thu nhập hàng tháng so với toàn bộ chi phí và phần Kady tự trả.",
+ "Take-home pay":"Tiền mang về",
+ "All costs":"Tất cả chi phí",
+ "Kady’s share":"Phần Kady trả",
+ "The bottom line · 12 months":"Kết quả cuối cùng · 12 tháng",
+ "Total estimated take-home income":"Tổng tiền mang về ước tính",
+ "Total college + living costs":"Tổng chi phí học và sinh hoạt",
+ "Left over if Kady pays all costs":"Còn lại nếu Kady trả mọi chi phí",
+ "Left over after parents pay their share":"Còn lại sau khi ba mẹ trả phần của họ",
+ "Parents’ annual share":"Phần ba mẹ trả mỗi năm",
+ "If Kevin helps parents":"Nếu Kevin giúp ba mẹ",
+ "Kady’s annual share":"Phần Kady trả mỗi năm",
+ "Think of this as a tax discount for eligible people who save for retirement. It may reduce the federal income tax you owe by 10%, 20%, or 50% of the first amount you contribute. It is not a bonus check: it can reduce your tax bill to zero, but cannot create a refund beyond the tax you owe. You generally must be 18+, not a full-time student, and not claimed as someone else’s dependent. Confirm IRS eligibility before filing.":"Hãy nghĩ đây là giảm thuế cho người đủ điều kiện tiết kiệm hưu trí. Nó có thể giảm thuế liên bang bạn phải nộp xuống 10%, 20% hoặc 50% trên số tiền đóng đầu tiên. Đây không phải tiền thưởng: nó chỉ giảm tiền thuế về không, không tạo thêm tiền hoàn thuế. Bạn thường phải từ 18 tuổi trở lên, không phải sinh viên toàn thời gian, và không bị khai là người phụ thuộc. Hãy xác nhận đủ điều kiện với IRS trước khi khai thuế.",
+ "Beta/Castor traditional double: $830/month, $3,320/semester and $6,640/year. Any 14 meal plan: $2,650/semester, or $5,300 for two semesters. One-time housing application: $50. Freshman admissions deposit: $200, credited toward tuition. The $200 is not an additional fee on top of tuition. Tuition, books, parking and other expenses are not included.":"Phòng đôi truyền thống Beta/Castor: $830/tháng, $3,320/học kỳ và $6,640/năm. Gói ăn Any 14: $2,650/học kỳ, hay $5,300 cho hai học kỳ. Phí đăng ký nhà ở một lần: $50. Tiền đặt cọc nhập học cho sinh viên năm nhất: $200, được trừ vào học phí. $200 này không phải phí cộng thêm ngoài học phí. Học phí, sách vở, chỗ đậu xe và các chi phí khác chưa được tính.",
+ "Annual housing: $6,640. Two semesters of meals: $5,300. Initial cash outlay for the two fees: $250; the $200 admissions deposit is credited toward tuition. The model includes the $250 cash outlay in the first-year total, but does not add it again to tuition.":"Tiền nhà cả năm: $6,640. Tiền ăn hai học kỳ: $5,300. Tiền trả ngay lúc đầu cho hai khoản phí: $250; $200 tiền đặt cọc được trừ vào học phí. Mô hình đã tính $250 này vào tổng năm đầu, không cộng lại lần nữa vào học phí.",
+ "Take-home pay estimate subtracts 20% for federal income tax and FICA. Florida has no state individual income tax. Actual payroll withholding varies.":"Tiền mang về ước tính đã trừ 20% thuế liên bang và FICA. Florida không có thuế thu nhập tiểu bang. Số thuế thực tế khấu trừ có thể khác.",
+ "Housing + meals total $11,940 for the academic year. Annual costs are averaged across 12 months; the $250 one-time fees are assigned to month one in the chart.":"Nhà ở + ăn uống tổng cộng $11,940 cho năm học. Chi phí cả năm được chia đều ra 12 tháng; $250 phí một lần được tính vào tháng đầu tiên trong biểu đồ."
+};
+const FOOT_VI="<b>Giả định và giới hạn.</b> Dự tính Roth giả sử lãi suất trung bình 7% mỗi năm, lãi kép hàng tháng, đóng góp đều mỗi tháng. Đây chỉ là ước tính, không phải bảo đảm; thị trường, phí, lạm phát và thuế không được tính. Thu nhập hưu trí từ Roth dùng quy tắc rút 4% mỗi năm (số dư × 4% ÷ 12). Số tiền An Sinh Xã Hội là số bạn cung cấp, không phải bản sao kê đã xác minh. Giới hạn Roth 2026: $8,600/năm từ 50 tuổi trở lên và $7,500/năm dưới 50 tuổi. Tín Dụng Tiết Kiệm dùng các mức 2026 đã cung cấp. Lương và thuế của Kady chỉ là minh họa. $650/tháng của Kayla vượt giới hạn Roth; dự tính dùng $625/tháng ($7,500/năm). <b>Đây là công cụ lập kế hoạch, không phải tư vấn thuế hay tài chính.</b> Hãy xác minh với IRS, cơ quan An Sinh Xã Hội, USF và chuyên gia có chuyên môn.";
+const origText=new Map();
+function applyLang(){
+ document.documentElement.lang=LANG;
+ document.title=LANG==="vi"?"Máy Tính Tài Chính Gia Đình":"Family Finance Calculator";
+ $("apptitle").innerHTML=LANG==="vi"?"Máy Tính<br>Tài Chính Gia Đình":"Family Finance<br>Calculator";
+ const foot=$("foot");
+ if(!foot.dataset.en)foot.dataset.en=foot.innerHTML;
+ foot.innerHTML=LANG==="vi"?FOOT_VI:foot.dataset.en;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{
+  const p=n.parentElement;if(!p||p.closest("script,style"))return;
+  if(!origText.has(n))origText.set(n,n.nodeValue);
+  const orig=origText.get(n),key=orig.trim();
+  if(LANG==="vi"&&I18N[key])n.nodeValue=orig.replace(key,I18N[key]);
+  else n.nodeValue=orig;
+ });
+ $("lang-en").classList.toggle("on",LANG==="en");
+ $("lang-vi").classList.toggle("on",LANG==="vi");
+ calcRoth();calcKady();
+}
+function setLang(l){LANG=l;applyLang();}
+calcRoth();
+applyLang();
+
+</script></body></html>
